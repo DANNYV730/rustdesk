@@ -1207,9 +1207,11 @@ void showThemeSettings(OverlayDialogManager dialogManager) async {
 void showAbout(OverlayDialogManager dialogManager) {
   dialogManager.show((setState, close, context) {
     return CustomAlertDialog(
-      title: Text(translate('About RustDesk')),
+      title: Text('About AnyV'),
       content: Wrap(direction: Axis.vertical, spacing: 12, children: [
         Text('Version: $version'),
+        Text('VOON CHUN YUNG'),
+        Text('WhatsApp / Tel: 0178559903'),
         InkWell(
             onTap: () async {
               const url = 'https://rustdesk.com/';

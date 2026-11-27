@@ -2516,6 +2516,12 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    read_custom_client_json(
+        serde_json::from_str(
+            r#"{"override-settings":{"approve-mode":"password","enable-check-update":"N"}}"#,
+        )
+        .unwrap(),
+    );
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2627,12 +2633,18 @@ pub fn read_custom_client(config: &str) {
         log::error!("Failed to dec custom client config");
         return;
     };
-    let Ok(mut data) =
+    let Ok(data) =
         serde_json::from_slice::<std::collections::HashMap<String, serde_json::Value>>(&data)
     else {
         log::error!("Failed to parse custom client config");
         return;
     };
+    read_custom_client_json(data);
+}
+
+pub fn read_custom_client_json(
+    mut data: std::collections::HashMap<String, serde_json::Value>,
+) {
 
     if let Some(app_name) = data.remove("app-name") {
         if let Some(app_name) = app_name.as_str() {

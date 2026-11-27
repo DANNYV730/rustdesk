@@ -2595,7 +2595,7 @@ class _AboutState extends State<_About> {
       final scrollController = ScrollController();
       return SingleChildScrollView(
         controller: scrollController,
-        child: _Card(title: translate('About RustDesk'), children: [
+        child: _Card(title: 'About AnyV', children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -2614,6 +2614,12 @@ class _AboutState extends State<_About> {
                         .marginSymmetric(vertical: 4.0)),
               SelectionArea(
                   child: Text('${translate('ID')}: $myId')
+                      .marginSymmetric(vertical: 4.0)),
+              SelectionArea(
+                  child: Text('VOON CHUN YUNG')
+                      .marginSymmetric(vertical: 4.0)),
+              SelectionArea(
+                  child: Text('WhatsApp / Tel: 0178559903')
                       .marginSymmetric(vertical: 4.0)),
               InkWell(
                   onTap: () {
